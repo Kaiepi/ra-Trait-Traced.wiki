@@ -1,0 +1,1 @@
+**Trait::Traced** is a library that provides support for tracing anything a trait can be applied to using the `is traced` trait. Refer to the links in the sidebar for documentation on its various features.
