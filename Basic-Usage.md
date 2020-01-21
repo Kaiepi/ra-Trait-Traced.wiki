@@ -1,6 +1,6 @@
 ## Tracers
 
-Tracing is handled by the `$*TRACER` superglobal. This is set to `$*OUT` by default, but may be any `IO::Handle` instance. This can be overridden by declaring a dynamic variable of the same name. For example, outputting traces to a `.trace` file instead of `$*OUT` can be done by writing this before any traces get made:
+Tracing is handled by the `$*TRACER` superglobal. This is set to `$*OUT` by default, but may be any `IO::Handle` instance. This can be overridden by declaring a global of the same name. For example, outputting traces to a `.trace` file instead of `$*OUT` can be done by writing this before any traces get made:
 
 ```perl6
 $GLOBAL::TRACER = '.trace'.IO.open: :w;
