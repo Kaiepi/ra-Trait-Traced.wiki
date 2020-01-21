@@ -48,6 +48,8 @@ class Foo is traced {
 
 If it's undesirable for a method to be traceable, the `is-hidden-from-backtrace` trait can be applied to exclude it from traces.
 
+Note: this only traces regular and proto methods! Private methods, metamethods, and multi methods will not get traced by this.
+
 #### Metamodel::MultiMethodContainer
 
 Any type supporting multi method storage can have the multi methods they declare get traced using the same tracing support that routines use, similarly to how regular and proto methods do with `Metamodel::MethodContainer`'s tracing support. The `is hidden-from-backtrace` trait can be used with these in the same way they can with regular methods.
