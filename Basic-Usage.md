@@ -21,7 +21,7 @@ This is the *title* of the trace. The `1` at its start is the trace's ID, and me
 <== [CALL] (GLOBAL) sub times-two
 ```
 
-This is the *header* of the trace. This will always be prefixed with `<==`. A *key* with which to identify the type of trace produced is contained within the brackets to its right. To the right of that is information about this type of trace, and varies from type to type of trace.
+This is the *header* of the trace. This will always be prefixed with `<==`. A *key* with which to identify the type of trace produced is contained within the brackets to its right. To the right of that is information about this type of trace, which varies from type to type of trace.
 
 ```
     $x: 2
