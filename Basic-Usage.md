@@ -17,12 +17,13 @@ Any Raku routine (subroutine, method, submethod, regex, etc.) can be traced by a
 sub times-two(Numeric:D $x --> Numeric:D) is traced { $x * 2 }
 ```
 
-When invoked with `2`, this will produce the following trace:
+When invoked with `2`, this will produce a trace that looks something like this:
 
 ```
-[CALL] (GLOBAL) sub times-two
-$x: 2
---> 4
+1 [1 @ 1579626642.835955]
+<== [CALL] (GLOBAL) sub times-two
+    $x: 2
+==> 4
 ```
 
 ### Types
