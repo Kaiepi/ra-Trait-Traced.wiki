@@ -63,6 +63,8 @@ When invoked with `2`, this will produce a trace that looks something like this:
 ==> 4
 ```
 
+In the trace's header, `GLOBAL` is the package to which the routine belongs to, and `sub times-two` is the declaration the routine was likely to be created with (this is not guaranteed to be 100% accurate, but should be accurate in most cases). The trace's entries are pairs of the routine's parameters mapped to the arguments given. The trace's footer is the return value of the trace or the type of exception thrown when one is thrown during the call.
+
 ### Types
 
 Any type can be traced by applying the `is traced` trait to it:
