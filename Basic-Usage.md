@@ -77,7 +77,7 @@ What tracing a type will actually do depends heavily on the type's HOW. The rest
 
 #### Metamodel::MethodContainer
 
-Any type supporting method storage (which includes methods, submethods, and regexes) can have the methods they declare get traced using the same tracing support that routines use. For example, applying `is traced` to `Foo` here will make calls to its `foo` method get traced:
+Any type supporting method storage (which includes methods, submethods, and regexes) can have calls to the methods they declare get traced using the same tracing support that routines use. For example, applying `is traced` to `Foo` here will make calls to its `foo` method get traced:
 
 ```
 class Foo is traced {
@@ -85,10 +85,55 @@ class Foo is traced {
 }
 ```
 
-If it's undesirable for a method to be traceable, the `is-hidden-from-backtrace` trait can be applied to exclude it from traces.
+If it's undesirable for a method to be traceable, the `is-hidden-from-backtrace` trait can be applied to exclude it from trace output.
 
 Note: this only traces regular and proto methods! Private methods, metamethods, and multi methods will not get traced by this.
 
 #### Metamodel::MultiMethodContainer
 
-Any type supporting multi method storage can have the multi methods they declare get traced using the same tracing support that routines use, similarly to how regular and proto methods do with `Metamodel::MethodContainer`'s tracing support. The `is hidden-from-backtrace` trait can be used with these in the same way they can with regular methods.
+Any type supporting multi method storage can have calls to the multi methods they declare get traced. The `is hidden-from-backtrace` trait can be used to exclude these from trace output if this is undesirable.
+
+#### Metamodel::PrivateMethodContainer
+
+Any type supporting private method storage can have calls to the private methods they declare get traced. The `is hidden-from-backtrace` trait can be used to exclude these from trace output if this is undesirable.
+
+#### Metamodel::MetaMethodContainer
+
+Any type supporting metamethod storage can have calls to the metamethods they declare get traced. The `is hidden-from-backtrace` trait can be used to exclude these from trace output if this is undesirable.
+
+#### Metamodel::Stashing
+
+Any type supporting stashes (`WHO`/`::`) can have symbol lookups, binds, and assignments get traced. For example, the following code:
+
+```perl6
+my module Foo {
+    constant Bar = 0;
+}
+
+my Int:D $value = Foo::Bar;
+Foo::<Bar>;
+Foo::<Bar> := Proxy.new:
+    FETCH => sub FETCH(\) { $value },
+    STORE => sub STORE(\, Int:D $new-value) { $value = $new-value };
+Foo::<Bar> = 1;
+```
+
+Will produce output like this:
+
+```
+1 [1 @ 1579910456.230196]
+<== [LOOKUP] Foo::Bar
+==> 0
+2 [1 @ 1579910456.262937]
+<== [BIND] Foo::Bar
+    old: 0
+    new: 0
+==> 0
+3 [1 @ 1579910456.285644]
+<== [ASSIGN] Foo::Bar
+    old: 0
+    new: 1
+==> 1
+```
+
+Note that while `Foo::Bar` is looked up twice, it only gets traced once; under most circumstances, direct symbol lookups will not get traced.
