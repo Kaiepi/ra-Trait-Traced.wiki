@@ -138,4 +138,4 @@ Will produce output like this:
 
 Note that while `Foo::Bar` is looked up twice, it only gets traced once; under most circumstances, direct symbol lookups will not get traced.
 
-In stash traces, the header will include the full symbol being looked up, and the footer will include the value for that symbol. For symbol lookups, there will be no entries, but for binds and assignments, there will be an `old` entry for the original value for this symbol and a `new` entry for the value being bound or assigned to it.
+In stash traces, the header will include the symbol being looked up, and the footer will include the resulting value for that symbol. For symbol lookups, there will be no entries, but for binds and assignments, there will be an `old` entry for the original value for this symbol and a `new` entry for the value being bound or assigned to it.
