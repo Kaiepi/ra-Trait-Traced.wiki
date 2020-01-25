@@ -106,7 +106,7 @@ Any type supporting metamethod storage can have calls to the metamethods they de
 Any type supporting stashes (`WHO`/`::`) can have symbol lookups, binds, and assignments get traced. For example, the following code:
 
 ```perl6
-my module Foo {
+my module Foo is traced {
     constant Bar = 0;
 }
 
