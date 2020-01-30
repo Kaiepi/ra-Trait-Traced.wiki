@@ -37,11 +37,12 @@ This is the *footer* of the trace. This will either be prefixed with `==>` if th
 
 ## Tracers
 
-Tracing is handled by the `$*TRACER` superglobal. This is set to `$*OUT` by default, but may be any `IO::Handle` instance. This can be overridden by declaring a global of the same name. For example, outputting traces to a `.trace` file instead of `$*OUT` can be done by writing this before any traces get made:
+Tracing is handled by the `$*TRACER` superglobal. This is set to `Tracer::Default[$*OUT]` by default. `Tracer::Default` is a parametric type accepting any `IO::Handle` instance that outputs traces to the handle it was parameterized with in a way that's both human-readable and possible to parse with a grammar. This can be overridden by declaring a global of the same name. For example, outputting traces to a `.trace` file instead of `$*OUT` can be done by writing this before any traces get made:
 
 ```perl6
-$GLOBAL::TRACER = '.trace'.IO.open: :w;
-LEAVE $*TRACER.close;
+use Tracer::Default;
+$GLOBAL::TRACER = Tracer::Default['.trace'.IO.open: :w];
+LEAVE $*TRACER.handle.close;
 ```
 
 ## Tracing
