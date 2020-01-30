@@ -3,8 +3,8 @@
 In the documentation on traced routine calls below, this is the output produced:
 
 ```
-1 [1 @ 1579626642.835955]
-<== [CALL] (GLOBAL) sub times-two
+1 ROUTINE CALL [1 @ 1580368875.642086]
+<== sub times-two (GLOBAL)
     $x: 2
 ==> 4
 ```
@@ -12,16 +12,16 @@ In the documentation on traced routine calls below, this is the output produced:
 This is formatted in such a way as to be both human-readable and possible to parse with a grammar. Let's take a look at what each individual part of this indicates:
 
 ```
-1 [1 @ 1579626642.835955]
+1 ROUTINE CALL [1 @ 1580368875.642086]
 ```
 
-This is the *title* of the trace. The `1` at its start is the trace's ID, and metadata about the trace is contained within the brackets to its right. There, `1` is the ID of the thread from which the trace was taken, and `1579626642.835955` is the trace's timestamp.
+This is the *title* of the trace, which contains metadata about the event traced. The `1` at its start is the trace's ID, the `ROUTINE` to its right is the trace's category, and the `CALL` to the right of that is the trace type. Within the brackets at the end, `1` is the ID of the thread from which the trace was taken, and `1579626642.835955` is the trace's timestamp.
 
 ```
-<== [CALL] (GLOBAL) sub times-two
+<== sub times-two (GLOBAL)
 ```
 
-This is the *header* of the trace. This will always be prefixed with `<==`. A *key* with which to identify the type of trace produced is contained within the brackets to its right. To the right of that is information about this type of trace, which varies from type to type of trace.
+This is the *header* of the trace, which contains the object being traced. This will always be prefixed with `<==`.
 
 ```
     $x: 2
@@ -33,7 +33,7 @@ This is one of the *entries* of the trace. These will always be indented with 4 
 ==> 4
 ```
 
-This is the *footer* of the trace. This will either be prefixed with `==>` if the event traced succeeded, or `!!!` otherwise. To the right of that is the *result* of the event traced.
+This is the *footer* of the trace. This will either be prefixed with `==>` if the event traced succeeded, or `!!!` if it threw an exception. To the right of that is the *result* of the event traced.
 
 ## Tracers
 
@@ -62,8 +62,8 @@ sub times-two(Numeric:D $x --> Numeric:D) is traced { $x * 2 }
 When invoked with `2`, this will produce a trace that looks something like this:
 
 ```
-1 [1 @ 1579626642.835955]
-<== [CALL] (GLOBAL) sub times-two
+1 ROUTINE CALL [1 @ 1580368875.642086]
+<== sub times-two (GLOBAL)
     $x: 2
 ==> 4
 ```
@@ -126,21 +126,21 @@ Foo::<Bar> = 1;
 Will produce output like this:
 
 ```
-1 [1 @ 1579910456.230196]
-<== [LOOKUP] Foo::Bar
+1 STASH LOOKUP [1 @ 1580368290.036877]
+<== Foo::Bar
 ==> 0
-2 [1 @ 1579910456.262937]
-<== [BIND] Foo::Bar
+2 STASH BIND [1 @ 1580368290.048831]
+<== Foo::Bar
     old: 0
     new: 0
 ==> 0
-3 [1 @ 1579910456.285644]
-<== [ASSIGN] Foo::Bar
+3 STASH ASSIGN [1 @ 1580368290.067287]
+<== Foo::Bar
     old: 0
     new: 1
 ==> 1
 ```
 
-Note that while `Foo::Bar` is looked up twice, it only gets traced once; under most circumstances, direct symbol lookups will not get traced.
+Note that while `Foo::Bar` is looked up twice, it only gets traced once; in cases where the compiler knows the value of a direct symbol lookup (which is the case with constants), it will not get traced.
 
 In stash traces, the header will include the symbol being looked up, and the footer will include the resulting value for that symbol. For symbol lookups, there will be no entries, but for binds and assignments, there will be an `old` entry for the original value for this symbol and a `new` entry for the value being bound or assigned to it.
