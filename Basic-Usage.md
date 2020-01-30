@@ -15,7 +15,7 @@ This is formatted in such a way as to be both human-readable and possible to par
 1 ROUTINE CALL [1 @ 1580368875.642086]
 ```
 
-This is the *title* of the trace, which contains metadata about the event traced. The `1` at its start is the trace's ID, the `ROUTINE` to its right is the trace's category, and the `CALL` to the right of that is the trace type. Within the brackets at the end, `1` is the ID of the thread from which the trace was taken, and `1579626642.835955` is the trace's timestamp.
+This is the *title* of the trace, which contains metadata about the event traced. The `1` at its start is the trace's ID, the `ROUTINE` to its right is the trace's category, and the `CALL` to the right of that is the trace type. Within the brackets at the end, `1` is the ID of the thread from which the trace was taken, and `1580368875.642086` is the trace's timestamp.
 
 ```
 <== sub times-two (GLOBAL)
