@@ -45,6 +45,8 @@ $GLOBAL::TRACER = Tracer::Default['.trace'.IO.open: :w];
 LEAVE $*TRACER.handle.close;
 ```
 
+For information on how to write your own `Tracer`s, refer to the [Custom Tracing](https://github.com/Kaiepi/p6-Trait-Traced/wiki/Custom-Tracing) page.
+
 ## Tracing
 
 ### Routines
