@@ -70,9 +70,50 @@ When invoked with `2`, this will produce a trace that looks something like this:
 
 In the trace's header, `GLOBAL` is the package to which the routine belongs to, and `sub times-two` is the declaration the routine was likely to be created with (this is not guaranteed to be 100% accurate, but should be accurate in most cases). The trace's entries are pairs of the routine's parameters mapped to the arguments given. The trace's footer is the return value of the trace or the type of exception thrown when one is thrown during the call.
 
-### Types
+### Variables and Attributes
 
-Any type can be traced by applying the `is traced` trait to it:
+Assignments to variables can be traced:
+
+```perl6
+my $foo is traced = 1;
+my @bar is traced = 1, 2, 3;
+```
+
+This produces output similar to this:
+
+```
+1 VARIABLE ASSIGN [1 @ 1588297125.015085]
+<== my $foo
+==> 1
+2 VARIABLE STORE [1 @ 1588297125.025227]
+<== my @bar
+==> [1 2 3]
+```
+
+A distinction is made between scalar assignments and positional/associative assignments, as the latter is actually a `STORE` method call, thus the differing `ASSIGN` and `STORE` trace types.
+
+Attributes may also be traced in a similar manner:
+
+```perl6
+class Foo {
+    has $!foo is traced = 1;
+    has @!bar is traced = 1, 2, 3;
+}
+Foo.new;
+```
+
+This has similar output to variable assignments:
+
+```
+1 ATTRIBUTE ASSIGN [1 @ 1588297287.253161]
+<== $!foo (Foo)
+==> 1
+2 ATTRIBUTE STORE [1 @ 1588297287.263557]
+<== @!bar (Foo)
+==> [1 2 3]
+```
+
+### Types
 
 ```perl6
 class :: is traced { ... }
@@ -144,3 +185,7 @@ Will produce output like this:
 Note that while `Foo::Bar` is looked up twice, it only gets traced once; in cases where the compiler knows the value of a direct symbol lookup (which is the case with constants), it will not get traced.
 
 In stash traces, the header will include the symbol being looked up, and the footer will include the resulting value for that symbol. For symbol lookups, there will be no entries, but for binds and assignments, there will be an `old` entry for the original value for this symbol and a `new` entry for the value being bound or assigned to it.
+
+### Metamodel::AttributeContainer
+
+Any type supporting attributes can have assignments to any of its instances' attributes get traced.
