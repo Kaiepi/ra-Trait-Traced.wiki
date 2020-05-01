@@ -125,7 +125,7 @@ What tracing a type will actually do depends heavily on the type's HOW. The rest
 
 Any type supporting method storage (which includes methods, submethods, and regexes) can have calls to the methods they declare get traced using the same tracing support that routines use. For example, applying `is traced` to `Foo` here will make calls to its `foo` method get traced:
 
-```
+```perl6
 class Foo is traced {
     method foo(--> 1) { }
 }
